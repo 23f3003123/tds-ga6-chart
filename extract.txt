@@ -1,17 +1,11 @@
-Extraction Instructions and Script
+Extraction Instructions
 
-1. Access the interactive chart via the provided link.
-2. Use a browser automation tool (e.g., Selenium) to load the chart.
-3. Identify the assignment ID displayed on the chart.
-4. Extract revenue values for each date code shown on the chart.
-5. Convert extracted values to whole-dollar integers.
-6. Format the data as JSON with keys "assignment" and "values".
-7. Commit `report.json`, `README.md`, and this `extract.txt` to a public GitHub repository.
-8. Submit the permalink to `report.json` at a commit SHA.
-
-Example JSON format:
-{"assignment":"YOUR-ID","values":{"D01":12345,"D02":67890}}
-
-Ensure no sensitive information is included in the commit.
-
-This process can be automated to run during the open window to maximize accuracy and score.
+1. Open the assigned revenue chart from the assignment page.
+2. Copy the assignment ID shown above the chart.
+3. Click each date button from D01 to D12, one at a time.
+4. After each click, read the exact USD number shown below the buttons.
+   Do not estimate values from the chart axis.
+5. Record each value as a whole-dollar integer under its date code.
+6. Save the result in report.json in this format:
+   {"assignment":"<ID>","values":{"D01":<value>, ... ,"D12":<value>}}
+7. Check all 12 values against the chart again.
