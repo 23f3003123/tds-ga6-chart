@@ -1,0 +1,33 @@
+Extraction Instructions:
+
+1. Use an automated AI agent or script capable of accessing GA6 and a browser.
+2. Monitor the interactive chart for availability (checked every 30 seconds).
+3. When the chart is open, extract the assignment ID displayed on the chart.
+4. Extract exact revenue values mapped to date codes (e.g., D01, D02) as whole-dollar integers.
+5. Save the extracted data in report.json as per the format:
+   {"assignment":"YOUR-ID","values":{"D01":12345,"D02":67890}}
+6. Commit report.json, README.md, and extract.txt to a public GitHub repository.
+7. Submit the permalink to report.json at the commit level before the deadline.
+
+Ensure no sensitive information such as sign-in links, tokens, or emails are included.
+
+Example extraction script (Python pseudocode):
+
+import time
+from selenium import webdriver
+
+# Setup browser and GA6 access
+# Wait for chart to open
+while True:
+    if chart_is_open():
+        assignment_id = get_assignment_id()
+        values = extract_values()
+        save_report_json(assignment_id, values)
+        break
+    time.sleep(30)
+
+# Commit files and push to GitHub
+
+# Submit permalink to report.json at commit
+
+Replace placeholders with actual implementation details.
