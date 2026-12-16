@@ -1,41 +1,17 @@
-Extraction Instructions:
+Extraction Instructions and Script
 
 1. Access the interactive chart via the provided link.
-2. Use a browser automation tool (e.g., Selenium) to open the chart.
-3. Extract the assignment ID displayed on the chart.
-4. Extract the revenue values for each date code exactly as shown.
-5. Map the date codes to whole-dollar integers.
-6. Save the data in `report.json` as {"assignment":"YOUR-ID","values":{"D01":value1,"D02":value2,...}}.
-7. Commit `report.json`, `README.md`, and `extract.txt` to a public GitHub repository.
-8. Submit the permalink to `report.json` at the commit SHA.
+2. Use a browser automation tool (e.g., Selenium) to load the chart.
+3. Identify the assignment ID displayed on the chart.
+4. Extract revenue values for each date code shown on the chart.
+5. Convert extracted values to whole-dollar integers.
+6. Format the data as JSON with keys "assignment" and "values".
+7. Commit `report.json`, `README.md`, and this `extract.txt` to a public GitHub repository.
+8. Submit the permalink to `report.json` at a commit SHA.
 
-Example extraction script snippet (Python + Selenium):
+Example JSON format:
+{"assignment":"YOUR-ID","values":{"D01":12345,"D02":67890}}
 
-```python
-from selenium import webdriver
-import json
+Ensure no sensitive information is included in the commit.
 
-# Setup webdriver
-browser = webdriver.Chrome()
-browser.get('URL_TO_CHART')
-
-# Extract assignment ID
-assignment = browser.find_element_by_id('assignment-id').text
-
-# Extract values
-values = {}
-for date_code in ['D01', 'D02']:
-    value_text = browser.find_element_by_id(f'value-{date_code}').text
-    values[date_code] = int(value_text.replace('$','').replace(',',''))
-
-report = {"assignment": assignment, "values": values}
-
-with open('report.json', 'w') as f:
-    json.dump(report, f)
-
-browser.quit()
-```
-
-Replace 'URL_TO_CHART' and element selectors with actual values from the chart.
-
-Ensure no sign-in links, tokens, or student emails are published.
+This process can be automated to run during the open window to maximize accuracy and score.
